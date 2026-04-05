@@ -63,4 +63,3 @@ fun AppSegmentedButtonPreview() {
 }
 
 const val SEGMENTED_BUTTON_TEST_TAG = "segmentedButton"
-

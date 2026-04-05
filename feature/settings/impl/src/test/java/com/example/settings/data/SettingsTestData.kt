@@ -14,7 +14,7 @@ object SettingsTestData {
 
     fun getThemeConfigUiModel(selectedTheme: ThemeType) = ThemeConfigUiModel(
         selectedTheme = ListTitleProperties(
-            title = TextData.of(R.string.feature_settings_public_api_current_theme),
+            title = TextData.of(R.string.feature_settings_public_api_title_current_theme),
             subtitle = TextData.of(selectedTheme.stringRes),
         ),
         segmentedItems = listOf(

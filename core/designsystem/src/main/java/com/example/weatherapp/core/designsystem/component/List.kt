@@ -16,6 +16,7 @@ import com.example.weatherapp.core.designsystem.foundation.AppText
 import com.example.weatherapp.core.designsystem.foundation.Tag
 import com.example.weatherapp.core.designsystem.foundation.textformat.TextData
 import com.example.weatherapp.core.designsystem.theme.Spacing
+import com.example.weatherapp.core.designsystem.utils.uiTestTag
 
 object AppList
 
@@ -61,6 +62,7 @@ fun AppList.TitleWithSwitch(
         },
         trailingContent = {
             Switch(
+                modifier = Modifier.uiTestTag(APPLIST_TITLE_WITH_SWITCH_TEST_TAG),
                 checked = checked,
                 onCheckedChange = onCheckedChange,
             )
@@ -97,3 +99,5 @@ private fun BaseListItem(
         trailingContent?.invoke()
     }
 }
+
+const val APPLIST_TITLE_WITH_SWITCH_TEST_TAG = "titleWithSwitch"

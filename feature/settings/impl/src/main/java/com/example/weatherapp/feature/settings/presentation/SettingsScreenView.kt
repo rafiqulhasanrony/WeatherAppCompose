@@ -117,7 +117,7 @@ private fun SettingsContentScreenView(
 private fun DynamicThemeContent(isDynamicEnabled: Boolean, onDynamicThemeChange: (Boolean) -> Unit) {
     AppList.TitleWithSwitch(
         listTitleProperties = ListTitleProperties(
-            TextData.of(string.feature_settings_public_api_dynamic_theme),
+            TextData.of(string.feature_settings_public_api_title_dynamic_theme),
         ),
         checked = isDynamicEnabled,
         onCheckedChange = onDynamicThemeChange,

@@ -11,6 +11,7 @@ import androidx.compose.ui.unit.dp
 import com.example.weatherapp.core.designsystem.foundation.textformat.TextData
 import com.example.weatherapp.core.designsystem.theme.Shapes
 import com.example.weatherapp.core.designsystem.theme.Spacing
+import com.example.weatherapp.core.designsystem.utils.uiTestTag
 
 @Composable
 fun Tag(tag: TextData) {
@@ -30,6 +31,7 @@ fun Tag(tag: TextData) {
 
     ) {
         AppText(
+            modifier = Modifier.uiTestTag(TAG_TEST_TAG),
             textData = tag,
         )
     }
@@ -40,3 +42,4 @@ fun Tag(tag: TextData) {
 fun TagPreview() {
     Tag(TextData.of("Dummy"))
 }
+const val TAG_TEST_TAG = "Tag"

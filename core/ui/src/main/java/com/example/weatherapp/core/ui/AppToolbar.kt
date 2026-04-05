@@ -22,6 +22,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.weatherapp.core.designsystem.foundation.textformat.TextData
 import com.example.weatherapp.core.designsystem.theme.AppTheme
+import com.example.weatherapp.core.designsystem.utils.uiTestTag
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -32,6 +33,7 @@ fun AppStandardToolbar(
     scrollBehavior: TopAppBarScrollBehavior? = null,
 ) {
     CenterAlignedTopAppBar(
+        modifier = Modifier.uiTestTag(APP_STANDARD_TOOLBAR_TEST_TAG),
         title = { Text(text = title.resolve(), style = MaterialTheme.typography.titleMedium) },
         navigationIcon = {
             if (onBackClick != null) {
@@ -141,3 +143,5 @@ fun AppSearchToolbarWithQueryPreview() {
         )
     }
 }
+
+const val APP_STANDARD_TOOLBAR_TEST_TAG = "app_standard_toolbar"

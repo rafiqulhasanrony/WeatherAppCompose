@@ -6,7 +6,6 @@ import com.example.weatherApp.feature.settings.publicApi.model.ThemeType
 import com.example.weatherApp.feature.settings.publicApi.model.UnitOfMeasurement
 import com.example.weatherapp.feature.settings.data.repository.SettingsRepositoryImpl
 import com.example.weatherapp.feature.settings.domain.preference.SettingsPreferenceDataSource
-import com.example.weatherapp.feature.settings.domain.repository.SettingsRepository
 import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.confirmVerified
@@ -25,7 +24,7 @@ import kotlin.test.assertEquals
 
 class SettingsRepositoryTest {
     private val mockSettingsDataSource: SettingsPreferenceDataSource = mockk()
-    private lateinit var sutSettingsRepository: SettingsRepository
+    private lateinit var sutSettingsRepository: SettingsRepositoryImpl
 
     @BeforeEach
     fun setup() {
@@ -39,7 +38,7 @@ class SettingsRepositoryTest {
         every { mockSettingsDataSource.isDynamicThemeEnabled() } returns flowOf(isEnabled)
 
         // act and verify
-        sutSettingsRepository.isDynamicThemeEnabled().test {
+        sutSettingsRepository.observeDynamicThemeEnabled().test {
             assertEquals(isEnabled, awaitItem())
             awaitComplete()
         }
@@ -52,7 +51,7 @@ class SettingsRepositoryTest {
         every { mockSettingsDataSource.getSelectedTheme() } returns flowOf(themeType)
 
         // act and verify
-        sutSettingsRepository.getSelectedTheme().test {
+        sutSettingsRepository.observeThemeType().test {
             assertEquals(themeType, awaitItem())
             awaitComplete()
         }
@@ -65,7 +64,7 @@ class SettingsRepositoryTest {
         every { mockSettingsDataSource.getSelectedMeasurementUnit() } returns flowOf(unitOfMeasurement)
 
         // act and verify
-        sutSettingsRepository.getSelectedMeasurementUnit().test {
+        sutSettingsRepository.observeMeasurementUnit().test {
             assertEquals(unitOfMeasurement, awaitItem())
             awaitComplete()
         }
@@ -79,7 +78,7 @@ class SettingsRepositoryTest {
         coEvery { mockSettingsDataSource.saveDynamicTheme(any()) } just runs
 
         // act
-        sutSettingsRepository.updateDynamicTheme(isEnabled)
+        sutSettingsRepository.setDynamicThemeEnabled(isEnabled)
 
         // verify
         coVerify(exactly = 1) { mockSettingsDataSource.saveDynamicTheme(capture(slot)) }
@@ -95,7 +94,7 @@ class SettingsRepositoryTest {
         coEvery { mockSettingsDataSource.saveTheme(any()) } just runs
 
         // act
-        sutSettingsRepository.saveThemeType(themeType)
+        sutSettingsRepository.setThemeType(themeType)
 
         // verify
         coVerify(exactly = 1) { mockSettingsDataSource.saveTheme(capture(slot)) }
@@ -111,7 +110,7 @@ class SettingsRepositoryTest {
         coEvery { mockSettingsDataSource.saveMeasurementUnit(any()) } just runs
 
         // Act
-        sutSettingsRepository.saveMeasurementUnitType(unitOfMeasurement)
+        sutSettingsRepository.setMeasurementUnit(unitOfMeasurement)
 
         // verify
         coVerify(exactly = 1) { mockSettingsDataSource.saveMeasurementUnit(capture(slot)) }

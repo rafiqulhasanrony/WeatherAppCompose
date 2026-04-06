@@ -4,7 +4,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.weatherApp.feature.settings.publicApi.model.ThemeType
 import com.example.weatherApp.feature.settings.publicApi.model.UnitOfMeasurement
-import com.example.weatherapp.feature.settings.domain.repository.SettingsRepository
+import com.example.weatherapp.feature.settings.domain.repository.SettingsReader
+import com.example.weatherapp.feature.settings.domain.repository.SettingsWriter
 import com.example.weatherapp.feature.settings.presentation.mapper.SettingsUiMapper
 import com.example.weatherapp.feature.settings.presentation.uimodel.SettingsUiModel
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -15,12 +16,15 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
-class SettingsViewModel @Inject constructor(private val settingsRepository: SettingsRepository) : ViewModel() {
+class SettingsViewModel @Inject constructor(
+    private val settingsReader: SettingsReader,
+    private val settingsWriter: SettingsWriter,
+) : ViewModel() {
 
     val settingsUiModel = combine(
-        settingsRepository.isDynamicThemeEnabled(),
-        settingsRepository.getSelectedTheme(),
-        settingsRepository.getSelectedMeasurementUnit(),
+        settingsReader.observeDynamicThemeEnabled(),
+        settingsReader.observeThemeType(),
+        settingsReader.observeMeasurementUnit(),
     ) { isDynamicThemeEnabled, selectedTheme, selectedMeasurementUnit ->
         SettingsUiModel(
             isDynamicThemeEnabled = isDynamicThemeEnabled,
@@ -33,21 +37,21 @@ class SettingsViewModel @Inject constructor(private val settingsRepository: Sett
         initialValue = SettingsUiModel(),
     )
 
-    fun updateDynamicTheme(isEnabled: Boolean) {
+    fun setDynamicThemeEnabled(isEnabled: Boolean) {
         viewModelScope.launch {
-            settingsRepository.updateDynamicTheme(isEnabled)
+            settingsWriter.setDynamicThemeEnabled(isEnabled)
         }
     }
 
-    fun updateTheme(themeType: ThemeType) {
+    fun setSelectedThemeType(themeType: ThemeType) {
         viewModelScope.launch {
-            settingsRepository.saveThemeType(themeType)
+            settingsWriter.setThemeType(themeType)
         }
     }
 
-    fun updateUnitOfMeasurement(unitOfMeasurement: UnitOfMeasurement) {
+    fun setSelectedMeasurementUnit(unitOfMeasurement: UnitOfMeasurement) {
         viewModelScope.launch {
-            settingsRepository.saveMeasurementUnitType(unitOfMeasurement)
+            settingsWriter.setMeasurementUnit(unitOfMeasurement)
         }
     }
 }

@@ -8,7 +8,9 @@ import com.example.weatherapp.feature.settings.domain.preference.SettingsPrefere
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import javax.inject.Inject
+import javax.inject.Singleton
 
+@Singleton
 class SettingsPreferenceDataSourceImpl @Inject constructor(
     private val preferenceDataStoreAPI: PreferenceDataStoreAPI,
 ) : SettingsPreferenceDataSource {

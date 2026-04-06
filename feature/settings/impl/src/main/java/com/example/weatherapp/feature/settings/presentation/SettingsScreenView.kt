@@ -62,9 +62,9 @@ internal fun SettingsScreen(
             isDynamicThemeEnabled = settingsViewModel.isDynamicThemeEnabled,
             themeConfigUiModel = settingsViewModel.themeConfigUiModel,
             unitOfMeasurementConfigUiModel = settingsViewModel.unitOfMeasurementConfigUiModel,
-            onDynamicThemeChange = viewModel::updateDynamicTheme,
-            onThemeSelectionChange = viewModel::updateTheme,
-            onUnitMeasurementChange = viewModel::updateUnitOfMeasurement,
+            onDynamicThemeChange = viewModel::setDynamicThemeEnabled,
+            onThemeSelectionChange = viewModel::setSelectedThemeType,
+            onUnitMeasurementChange = viewModel::setSelectedMeasurementUnit,
         )
     }
 }

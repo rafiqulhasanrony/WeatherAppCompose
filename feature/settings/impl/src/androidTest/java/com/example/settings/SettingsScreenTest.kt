@@ -12,7 +12,6 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.performClick
 import com.example.baseapp.core.testing.getResourceString
-import com.example.settings.fake.FakeSettingsRepository
 import com.example.weatherApp.feature.settings.publicApi.R.string
 import com.example.weatherapp.core.designsystem.component.APPLIST_TITLE_WITH_SWITCH_TEST_TAG
 import com.example.weatherapp.core.designsystem.component.AppBackground
@@ -20,14 +19,12 @@ import com.example.weatherapp.core.designsystem.component.SEGMENTED_BUTTON_TEST_
 import com.example.weatherapp.core.designsystem.foundation.TAG_TEST_TAG
 import com.example.weatherapp.core.designsystem.theme.AppTheme
 import com.example.weatherapp.core.ui.APP_STANDARD_TOOLBAR_TEST_TAG
-import com.example.weatherapp.feature.settings.domain.repository.SettingsRepository
 import com.example.weatherapp.feature.settings.presentation.SettingsScreen
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
-import javax.inject.Inject
 
 @HiltAndroidTest
 class SettingsScreenTest {
@@ -36,11 +33,6 @@ class SettingsScreenTest {
 
     @get:Rule(order = 1)
     val composeRule = createAndroidComposeRule<HiltTestActivity>()
-
-    @Inject
-    lateinit var settingsRepository: SettingsRepository
-
-    private val fakeRepository get() = settingsRepository as FakeSettingsRepository
 
     @Before
     fun setUp() {

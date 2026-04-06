@@ -1,0 +1,58 @@
+package com.example.weatherapp
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.example.weatherApp.feature.settings.publicApi.model.ThemeType
+import com.example.weatherapp.feature.settings.domain.repository.SettingsReader
+import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.stateIn
+import javax.inject.Inject
+
+@HiltViewModel
+class MainActivityViewModel @Inject constructor(
+    settingsReader: SettingsReader,
+) : ViewModel() {
+
+    val uiState = combine(
+        settingsReader.observeDynamicThemeEnabled(),
+        settingsReader.observeThemeType(),
+    ) { isDynamicThemeEnabled, selectedTheme ->
+        MainUiState.Success(
+            isDynamicThemeEnabled = isDynamicThemeEnabled,
+            selectedTheme = selectedTheme,
+        )
+    }.stateIn(
+        scope = viewModelScope,
+        started = SharingStarted.WhileSubscribed(5_000),
+        initialValue = MainUiState.Loading,
+    )
+}
+
+sealed interface MainUiState {
+    data class Success(
+        val isDynamicThemeEnabled: Boolean,
+        val selectedTheme: ThemeType,
+    ) : MainUiState
+
+    object Loading : MainUiState
+
+    fun MainUiState.shouldKeepSplashScreen(): Boolean = this is Loading
+
+    fun MainUiState.shouldUseDarkTheme(
+        isSystemDarkTheme: Boolean,
+    ): Boolean = when (this) {
+        Loading -> isSystemDarkTheme
+        is Success -> when (selectedTheme) {
+            ThemeType.Dark -> return true
+            ThemeType.Light -> return false
+            ThemeType.System -> return isSystemDarkTheme
+        }
+    }
+
+    fun MainUiState.shouldUseDynamicColor(): Boolean = when (this) {
+        Loading -> false
+        is Success -> isDynamicThemeEnabled
+    }
+}

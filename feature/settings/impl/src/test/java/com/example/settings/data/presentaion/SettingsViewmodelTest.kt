@@ -6,7 +6,8 @@ import com.example.baseapp.core.testing.shouldEqual
 import com.example.settings.data.SettingsTestData
 import com.example.weatherApp.feature.settings.publicApi.model.ThemeType
 import com.example.weatherApp.feature.settings.publicApi.model.UnitOfMeasurement
-import com.example.weatherapp.feature.settings.domain.repository.SettingsRepository
+import com.example.weatherapp.feature.settings.domain.repository.SettingsReader
+import com.example.weatherapp.feature.settings.domain.repository.SettingsWriter
 import com.example.weatherapp.feature.settings.presentation.SettingsViewModel
 import io.mockk.Runs
 import io.mockk.coEvery
@@ -26,7 +27,8 @@ import org.junit.jupiter.params.provider.ValueSource
 @ExtendWith(MainDispatcherExtension::class)
 class SettingsViewmodelTest {
 
-    private val mockSettingsRepository = mockk<SettingsRepository>()
+    private val mockSettingsReader = mockk<SettingsReader>()
+    private val mockSettingsWriter = mockk<SettingsWriter>()
     private lateinit var settingsViewModel: SettingsViewModel
 
     private lateinit var dynamicThemeFlow: MutableStateFlow<Boolean>
@@ -39,15 +41,15 @@ class SettingsViewmodelTest {
         themeFlow = MutableStateFlow(ThemeType.System)
         unitFlow = MutableStateFlow(UnitOfMeasurement.Metric)
 
-        every { mockSettingsRepository.isDynamicThemeEnabled() } returns dynamicThemeFlow
-        every { mockSettingsRepository.getSelectedTheme() } returns themeFlow
-        every { mockSettingsRepository.getSelectedMeasurementUnit() } returns unitFlow
+        every { mockSettingsReader.observeDynamicThemeEnabled() } returns dynamicThemeFlow
+        every { mockSettingsReader.observeThemeType() } returns themeFlow
+        every { mockSettingsReader.observeMeasurementUnit() } returns unitFlow
 
-        coEvery { mockSettingsRepository.updateDynamicTheme(any()) } just Runs
-        coEvery { mockSettingsRepository.saveThemeType(any()) } just Runs
-        coEvery { mockSettingsRepository.saveMeasurementUnitType(any()) } just Runs
+        coEvery { mockSettingsWriter.setDynamicThemeEnabled(any()) } just Runs
+        coEvery { mockSettingsWriter.setThemeType(any()) } just Runs
+        coEvery { mockSettingsWriter.setMeasurementUnit(any()) } just Runs
 
-        settingsViewModel = SettingsViewModel(mockSettingsRepository)
+        settingsViewModel = SettingsViewModel(mockSettingsReader, mockSettingsWriter)
     }
 
     @ParameterizedTest
@@ -111,10 +113,10 @@ class SettingsViewmodelTest {
         val slot = slot<Boolean>()
 
         // Act
-        settingsViewModel.updateDynamicTheme(isDynamicThemeEnabled)
+        settingsViewModel.setDynamicThemeEnabled(isDynamicThemeEnabled)
 
         // Verify
-        coVerify(exactly = 1) { mockSettingsRepository.updateDynamicTheme(capture(slot)) }
+        coVerify(exactly = 1) { mockSettingsWriter.setDynamicThemeEnabled(capture(slot)) }
         slot.captured shouldEqual isDynamicThemeEnabled
     }
 
@@ -125,10 +127,10 @@ class SettingsViewmodelTest {
         val slot = slot<ThemeType>()
 
         // Act
-        settingsViewModel.updateTheme(themeType)
+        settingsViewModel.setSelectedThemeType(themeType)
 
         // Verify
-        coVerify(exactly = 1) { mockSettingsRepository.saveThemeType(capture(slot)) }
+        coVerify(exactly = 1) { mockSettingsWriter.setThemeType(capture(slot)) }
         slot.captured shouldEqual themeType
     }
 
@@ -139,10 +141,10 @@ class SettingsViewmodelTest {
         val slot = slot<UnitOfMeasurement>()
 
         // Act
-        settingsViewModel.updateUnitOfMeasurement(unitOfMeasurement)
+        settingsViewModel.setSelectedMeasurementUnit(unitOfMeasurement)
 
         // Verify
-        coVerify(exactly = 1) { mockSettingsRepository.saveMeasurementUnitType(capture(slot)) }
+        coVerify(exactly = 1) { mockSettingsWriter.setMeasurementUnit(capture(slot)) }
         slot.captured shouldEqual unitOfMeasurement
     }
 

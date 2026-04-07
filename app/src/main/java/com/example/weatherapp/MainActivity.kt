@@ -133,26 +133,13 @@ class MainActivity : ComponentActivity() {
     fun OfflineSnackbarEffect(isOffline: Boolean) {
         val snackbarHostState = LocalSnackbarHostState.current
         val offlineMessage = stringResource(R.string.no_internet_connection)
-        val backOnlineMessage = stringResource(R.string.back_online)
-        val wasOffline = rememberSaveable { mutableStateOf(false) }
 
         LaunchedEffect(isOffline) {
-            when {
-                isOffline -> {
-                    wasOffline.value = true
-                    snackbarHostState.showSnackbar(
-                        message = offlineMessage,
-                        duration = SnackbarDuration.Indefinite,
-                    )
-                }
-
-                wasOffline.value -> {
-                    snackbarHostState.showSnackbar(
-                        message = backOnlineMessage,
-                        duration = SnackbarDuration.Short,
-                    )
-                    wasOffline.value = false
-                }
+            if(isOffline){
+                snackbarHostState.showSnackbar(
+                    message = offlineMessage,
+                    duration = SnackbarDuration.Indefinite,
+                )
             }
         }
     }

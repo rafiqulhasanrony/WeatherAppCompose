@@ -1,8 +1,8 @@
 package com.example.baseapp.core.network
 
+import com.example.baseapp.core.common.dispatcher.IoDispatcher
 import com.example.baseapp.core.common.result.Result
 import kotlinx.coroutines.CoroutineDispatcher
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import okhttp3.ResponseBody
 import org.json.JSONArray
@@ -17,12 +17,11 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 @Singleton
-class SafeApiExecutor @Inject constructor() {
+class SafeApiExecutor @Inject constructor(@param:IoDispatcher private val ioDispatcher: CoroutineDispatcher) {
 
     suspend fun <T : Any> execute(
-        dispatcher: CoroutineDispatcher = Dispatchers.IO,
         call: suspend () -> Response<T>,
-    ): Result<T> = withContext(dispatcher) {
+    ): Result<T> = withContext(ioDispatcher) {
         try {
             val response = call()
 

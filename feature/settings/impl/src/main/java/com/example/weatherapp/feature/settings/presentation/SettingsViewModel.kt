@@ -17,7 +17,7 @@ import javax.inject.Inject
 
 @HiltViewModel
 class SettingsViewModel @Inject constructor(
-    private val settingsReader: SettingsReader,
+    settingsReader: SettingsReader,
     private val settingsWriter: SettingsWriter,
 ) : ViewModel() {
 

@@ -6,13 +6,28 @@ import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.example.baseapp.core.navigation.EntryProviderInstaller
@@ -22,6 +37,7 @@ import com.example.weatherapp.MainUiState.Loading.shouldUseDynamicColor
 import com.example.weatherapp.core.designsystem.component.AppBackground
 import com.example.weatherapp.core.designsystem.theme.AppTheme
 import com.example.weatherapp.navigation.WeatherAppNavDisplay
+import com.example.weatherapp.utils.LocalSnackbarHostState
 import com.example.weatherapp.utils.isSystemInDarkTheme
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.combine
@@ -85,12 +101,57 @@ class MainActivity : ComponentActivity() {
         // the UI.
         splashScreen.setKeepOnScreenCondition { viewModel.uiState.value.shouldKeepSplashScreen() }
         setContent {
+            val isOffline by viewModel.isOffline.collectAsStateWithLifecycle()
+            val snackbarHostState = remember { SnackbarHostState() }
             AppTheme(
                 isDarkTheme = themeSettings.isDarkTheme,
                 isDynamicTheme = themeSettings.isDynamicThemeEnabled,
             ) {
-                AppBackground {
-                    WeatherAppNavDisplay(modifier = Modifier.fillMaxSize(), entryProviderInstaller)
+                CompositionLocalProvider(LocalSnackbarHostState provides snackbarHostState) {
+                    AppBackground {
+                        Scaffold(
+                            containerColor = Color.Transparent,
+                            contentColor = MaterialTheme.colorScheme.onBackground,
+                            snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
+                            contentWindowInsets = WindowInsets(0),
+                        ) { paddingValues ->
+                            OfflineSnackbarEffect(isOffline = isOffline)
+                            WeatherAppNavDisplay(
+                                modifier = Modifier
+                                    .fillMaxSize()
+                                    .padding(paddingValues),
+                                entryInstallers = entryProviderInstaller,
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    @Composable
+    fun OfflineSnackbarEffect(isOffline: Boolean) {
+        val snackbarHostState = LocalSnackbarHostState.current
+        val offlineMessage = stringResource(R.string.no_internet_connection)
+        val backOnlineMessage = stringResource(R.string.back_online)
+        val wasOffline = rememberSaveable { mutableStateOf(false) }
+
+        LaunchedEffect(isOffline) {
+            when {
+                isOffline -> {
+                    wasOffline.value = true
+                    snackbarHostState.showSnackbar(
+                        message = offlineMessage,
+                        duration = SnackbarDuration.Indefinite,
+                    )
+                }
+
+                wasOffline.value -> {
+                    snackbarHostState.showSnackbar(
+                        message = backOnlineMessage,
+                        duration = SnackbarDuration.Short,
+                    )
+                    wasOffline.value = false
                 }
             }
         }

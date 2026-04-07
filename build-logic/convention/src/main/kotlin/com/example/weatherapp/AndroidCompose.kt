@@ -21,14 +21,6 @@ internal fun Project.configureAndroidCompose(
             "androidTestImplementation"(platform(bom))
             "implementation"(libs.findLibrary("androidx-compose-ui-tooling-preview").get())
             "debugImplementation"(libs.findLibrary("androidx-compose-ui-tooling").get())
-
-            "androidTestImplementation"(project(":core:testing"))
-            "androidTestImplementation"(libs.findLibrary("hilt.android.testing").get())
-            "androidTestImplementation"(libs.findLibrary("androidx.lifecycle.runtimeTesting").get())
-            "androidTestImplementation"(libs.findLibrary("kotlin.test").get())
-            "androidTestImplementation"(libs.findLibrary("androidx.compose.ui.test").get())
-            "debugImplementation"(libs.findLibrary("androidx.compose.ui.tooling").get())
-            "debugImplementation"(libs.findLibrary("androidx.compose.ui.testManifest").get())
         }
     }
 }

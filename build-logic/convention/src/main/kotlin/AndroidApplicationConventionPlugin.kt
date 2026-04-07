@@ -1,4 +1,5 @@
 import com.android.build.api.dsl.ApplicationExtension
+import com.example.weatherapp.configureUnitTesting
 import com.example.weatherapp.configureKotlinAndroid
 import com.example.weatherapp.configureSpotlessForAndroid
 import com.example.weatherapp.constant.ProjectConfig.APPLICATION_ID
@@ -15,6 +16,7 @@ class AndroidApplicationConventionPlugin : Plugin<Project> {
     override fun apply(target: Project) {
         with(target) {
             apply(plugin = "com.android.application")
+            apply(plugin = "weatherapp.android.lint")
 
             extensions.configure<ApplicationExtension> {
                 configureKotlinAndroid(this)
@@ -26,6 +28,7 @@ class AndroidApplicationConventionPlugin : Plugin<Project> {
                 defaultConfig.versionName = VERSION_NAME
             }
             configureSpotlessForAndroid()
+            configureUnitTesting()
         }
     }
 }

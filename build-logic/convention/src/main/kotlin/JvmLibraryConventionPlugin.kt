@@ -1,6 +1,7 @@
 import com.example.weatherapp.configureKotlinJvm
 import com.example.weatherapp.configureSpotlessForJvm
 import com.example.weatherapp.libs
+import com.example.weatherapp.testImplementation
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.kotlin.dsl.apply
@@ -15,7 +16,7 @@ class JvmLibraryConventionPlugin : Plugin<Project> {
             configureKotlinJvm()
             configureSpotlessForJvm()
             dependencies {
-                "testImplementation"(libs.findLibrary("kotlin.test").get())
+                testImplementation(libs.findLibrary("kotlin.test").get())
             }
         }
     }

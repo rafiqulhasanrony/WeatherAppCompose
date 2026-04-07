@@ -8,6 +8,7 @@ import com.example.weatherapp.feature.settings.domain.repository.SettingsReader
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import javax.inject.Inject
@@ -20,10 +21,11 @@ class MainActivityViewModel @Inject constructor(
 
     val isOffline = networkMonitor.isOnline
         .map(Boolean::not)
+        .distinctUntilChanged()
         .stateIn(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(5_000),
-            initialValue = false,
+            initialValue = true,
         )
 
     val uiState = combine(

@@ -30,5 +30,5 @@ fun ComponentActivity.isSystemInDarkTheme() = callbackFlow {
     awaitClose { removeOnConfigurationChangedListener(listener) }
 }
     .distinctUntilChanged()
-    .conflate() //if changes come in faster than the collector can process them, the collector only cares about
-                // the latest value rather than every intermediate one
+    .conflate() // if changes come in faster than the collector can process them, the collector only cares about
+// the latest value rather than every intermediate one

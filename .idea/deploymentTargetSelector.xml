@@ -13,19 +13,7 @@
         </DropdownSelection>
         <DialogSelection />
       </SelectionState>
-      <SelectionState runConfigName="givenMetricUnit_whenScreenLaunches_thenMetricSegmentIsSelected()">
-        <option name="selectionMode" value="DROPDOWN" />
-      </SelectionState>
       <SelectionState runConfigName="SettingsScreenTest">
-        <option name="selectionMode" value="DROPDOWN" />
-      </SelectionState>
-      <SelectionState runConfigName="GIVEN_dynmic_theme_is_disabled_WHEN_pressed_THEN_show_dynamic_theme_enabled()">
-        <option name="selectionMode" value="DROPDOWN" />
-      </SelectionState>
-      <SelectionState runConfigName="GIVEM_default_ui_state_THEN_verify_default_state()">
-        <option name="selectionMode" value="DROPDOWN" />
-      </SelectionState>
-      <SelectionState runConfigName="GIVEN_default_theme_is_system_WHEN_light_theme_selected_THEN_show_light_theme_selected()">
         <option name="selectionMode" value="DROPDOWN" />
       </SelectionState>
     </selectionStates>

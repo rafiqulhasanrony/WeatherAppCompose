@@ -1,5 +1,3 @@
 package com.example.weatherapp
 
-class MainActivityViewModelTest {
-
-}
+class MainActivityViewModelTest

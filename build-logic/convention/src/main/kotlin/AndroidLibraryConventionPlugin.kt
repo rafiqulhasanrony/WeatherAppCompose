@@ -1,7 +1,7 @@
 import com.android.build.api.dsl.LibraryExtension
-import com.example.weatherapp.configureUnitTesting
 import com.example.weatherapp.configureKotlinAndroid
 import com.example.weatherapp.configureSpotlessForAndroid
+import com.example.weatherapp.configureUnitTesting
 import com.example.weatherapp.constant.ProjectConfig
 import org.gradle.api.Plugin
 import org.gradle.api.Project

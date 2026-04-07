@@ -1,7 +1,7 @@
 import com.android.build.api.dsl.ApplicationExtension
-import com.example.weatherapp.configureUnitTesting
 import com.example.weatherapp.configureKotlinAndroid
 import com.example.weatherapp.configureSpotlessForAndroid
+import com.example.weatherapp.configureUnitTesting
 import com.example.weatherapp.constant.ProjectConfig.APPLICATION_ID
 import com.example.weatherapp.constant.ProjectConfig.NAME_SPACE
 import com.example.weatherapp.constant.ProjectConfig.TARGET_SDK_VERSION

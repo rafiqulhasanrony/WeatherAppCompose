@@ -26,12 +26,8 @@ dependencies {
     compileOnly(libs.android.tools.common)
     compileOnly(libs.compose.gradlePlugin)
     compileOnly(libs.ksp.gradlePlugin)
-    implementation(libs.truth)
     compileOnly(libs.spotless.gradlePlugin)
     implementation(libs.junit5.gradlePlugin)
-
-//    compileOnly(libs.room.gradlePlugin)
-//    lintChecks(libs.androidx.lint.gradle)
 }
 
 tasks {
@@ -52,10 +48,6 @@ gradlePlugin {
             id = libs.plugins.weatherapp.android.application.asProvider().get().pluginId
             implementationClass = "AndroidApplicationConventionPlugin"
         }
-//        register("androidApplicationJacoco") {
-//            id = libs.plugins.nowinandroid.android.application.jacoco.get().pluginId
-//            implementationClass = "AndroidApplicationJacocoConventionPlugin"
-//        }
         register("androidLibraryCompose") {
             id = libs.plugins.weatherapp.android.library.compose.get().pluginId
             implementationClass = "AndroidLibraryComposeConventionPlugin"
@@ -72,30 +64,10 @@ gradlePlugin {
             id = libs.plugins.weatherapp.android.feature.publicApi.get().pluginId
             implementationClass = "AndroidFeaturePublicApiConventionPlugin"
         }
-//        register("androidLibraryJacoco") {
-//            id = libs.plugins.nowinandroid.android.library.jacoco.get().pluginId
-//            implementationClass = "AndroidLibraryJacocoConventionPlugin"
-//        }
-//        register("androidTest") {
-//            id = libs.plugins.nowinandroid.android.test.get().pluginId
-//            implementationClass = "AndroidTestConventionPlugin"
-//        }
         register("hilt") {
             id = libs.plugins.weatherapp.hilt.get().pluginId
             implementationClass = "HiltConventionPlugin"
         }
-//        register("androidRoom") {
-//            id = libs.plugins.nowinandroid.android.room.get().pluginId
-//            implementationClass = "AndroidRoomConventionPlugin"
-//        }
-//        register("androidFirebase") {
-//            id = libs.plugins.nowinandroid.android.application.firebase.get().pluginId
-//            implementationClass = "AndroidApplicationFirebaseConventionPlugin"
-//        }
-//        register("androidFlavors") {
-//            id = libs.plugins.nowinandroid.android.application.flavors.get().pluginId
-//            implementationClass = "AndroidApplicationFlavorsConventionPlugin"
-//        }
         register("androidLint") {
             id = libs.plugins.weatherapp.android.lint.get().pluginId
             implementationClass = "AndroidLintConventionPlugin"

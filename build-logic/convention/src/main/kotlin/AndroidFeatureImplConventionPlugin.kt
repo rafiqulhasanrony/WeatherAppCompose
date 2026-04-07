@@ -25,6 +25,13 @@ class AndroidFeatureImplConventionPlugin : Plugin<Project> {
                 "implementation"(libs.findLibrary("androidx.lifecycle.viewModelCompose").get())
                 "implementation"(libs.findLibrary("androidx.hilt.lifecycle.viewModelCompose").get())
                 "implementation"(libs.findLibrary("androidx.navigation3.runtime").get())
+
+                "androidTestImplementation"(project(":core:testing"))
+                "androidTestImplementation"(libs.findLibrary("hilt.android.testing").get())
+                "androidTestImplementation"(libs.findLibrary("androidx.lifecycle.runtimeTesting").get())
+                "androidTestImplementation"(libs.findLibrary("kotlin.test").get())
+                "androidTestImplementation"(libs.findLibrary("androidx.compose.ui.test").get())
+                "debugImplementation"(libs.findLibrary("androidx.compose.ui.testManifest").get())
             }
         }
     }

@@ -133,7 +133,7 @@ Full dependency list: [`libs.versions.toml`](gradle/libs.versions.toml)
 
 🚧 **Work in progress** — features, tests, and documentation are actively being added.
 
-- [ ] Enable theme change
+- [x] Enable theme change
 - [ ] Location permission flow
 - [ ] GPS fallback to city picker
 - [ ] Weather info feature module

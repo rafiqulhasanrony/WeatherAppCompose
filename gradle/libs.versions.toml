@@ -1,6 +1,6 @@
 [versions]
 #---- Android & Build Tools -----
-androidGradlePlugin = "9.0.1"
+androidGradlePlugin = "9.1.0"
 androidDesugarJdkLibs = "2.1.5"
 androidTools = "32.1.0"
 ksp = "2.3.4"

@@ -59,32 +59,15 @@ class MainActivity : ComponentActivity() {
         val splashScreen = installSplashScreen()
         super.onCreate(savedInstanceState)
 
-        // We keep this as a mutable state, so that we can track changes inside the composition.
-        // This allows us to react to dark/light mode changes.
-        var themeSettings by mutableStateOf(
-            ThemeSettings(
-                isDarkTheme = resources.configuration.isSystemInDarkTheme,
-                isDynamicThemeEnabled = false,
-            ),
-        )
+
         lifecycleScope.launch {
             lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
-                combine(
-                    isSystemInDarkTheme(),
-                    viewModel.uiState,
-                ) { isSystemInDarkTheme, uiState ->
-                    ThemeSettings(
-                        isDarkTheme = uiState.shouldUseDarkTheme(isSystemInDarkTheme),
-                        isDynamicThemeEnabled = uiState.shouldUseDynamicColor(),
-                    )
-                }.onEach { themeSettings = it }
-                    .map { it.isDarkTheme }
+                isSystemInDarkTheme()
+                    .map { isSystemDark ->
+                        viewModel.uiState.value.shouldUseDarkTheme(isSystemDark)
+                    }
                     .distinctUntilChanged()
                     .collect { darkTheme ->
-                        // This enables edge-to-edge drawing and makes the system bar icon style follow app theme state
-                        // instead of following the device configuration. we manually resolve whether or not to show
-                        // dark theme in status bar using uiState, since it can be different
-                        // than the configuration's dark theme value based on the user preference.
                         enableEdgeToEdge(
                             statusBarStyle = SystemBarStyle.auto(
                                 lightScrim = android.graphics.Color.TRANSPARENT,
@@ -99,7 +82,11 @@ class MainActivity : ComponentActivity() {
         // evaluated each time the app needs to be redrawn so it should be fast to avoid blocking
         // the UI.
         splashScreen.setKeepOnScreenCondition { viewModel.uiState.value.shouldKeepSplashScreen() }
+
         setContent {
+            val isSystemDark = remember { resources.configuration.isSystemInDarkTheme }
+            val themeSettings by viewModel.themeSettings(isSystemDark)
+                .collectAsStateWithLifecycle()
             val isOffline by viewModel.isOffline.collectAsStateWithLifecycle()
             val snackbarHostState = remember { SnackbarHostState() }
             AppTheme(
@@ -139,6 +126,8 @@ class MainActivity : ComponentActivity() {
                     message = offlineMessage,
                     duration = SnackbarDuration.Indefinite,
                 )
+            }else{
+                snackbarHostState.currentSnackbarData?.dismiss()
             }
         }
     }

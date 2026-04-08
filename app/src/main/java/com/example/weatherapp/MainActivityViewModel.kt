@@ -4,12 +4,9 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.baseapp.core.network.utils.NetworkMonitor
 import com.example.weatherApp.feature.settings.publicApi.model.ThemeType
-import com.example.weatherapp.MainUiState.Loading.shouldUseDarkTheme
-import com.example.weatherapp.MainUiState.Loading.shouldUseDynamicColor
 import com.example.weatherapp.feature.settings.domain.repository.SettingsReader
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
@@ -44,23 +41,6 @@ class MainActivityViewModel @Inject constructor(
         started = SharingStarted.WhileSubscribed(5_000),
         initialValue = MainUiState.Loading,
     )
-
-    fun themeSettings(isSystemInDarkTheme: Boolean): StateFlow<ThemeSettings> =
-        uiState
-            .map { uiState ->
-                ThemeSettings(
-                    isDarkTheme = uiState.shouldUseDarkTheme(isSystemInDarkTheme),
-                    isDynamicThemeEnabled = uiState.shouldUseDynamicColor(),
-                )
-            }
-            .stateIn(
-                scope = viewModelScope,
-                started = SharingStarted.WhileSubscribed(5_000),
-                initialValue = ThemeSettings(
-                    isDarkTheme = isSystemInDarkTheme,
-                    isDynamicThemeEnabled = false,
-                ),
-            )
 }
 
 sealed interface MainUiState {
@@ -72,20 +52,4 @@ sealed interface MainUiState {
     object Loading : MainUiState
 
     fun MainUiState.shouldKeepSplashScreen(): Boolean = this is Loading
-
-    fun MainUiState.shouldUseDarkTheme(
-        isSystemDarkTheme: Boolean,
-    ): Boolean = when (this) {
-        Loading -> isSystemDarkTheme
-        is Success -> when (selectedTheme) {
-            ThemeType.Dark -> return true
-            ThemeType.Light -> return false
-            ThemeType.System -> return isSystemDarkTheme
-        }
-    }
-
-    fun MainUiState.shouldUseDynamicColor(): Boolean = when (this) {
-        Loading -> false
-        is Success -> isDynamicThemeEnabled
-    }
 }

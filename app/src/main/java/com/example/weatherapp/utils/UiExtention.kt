@@ -18,7 +18,7 @@ val Configuration.isSystemInDarkTheme
  * Registers listener for configuration changes to retrieve whether system is in dark theme or not.
  * Immediately upon subscribing, it sends the current value and then registers listener for changes.
  */
-fun ComponentActivity.isSystemInDarkTheme() = callbackFlow {
+fun ComponentActivity.isSystemInDarkThemeFlow() = callbackFlow {
     channel.trySend(resources.configuration.isSystemInDarkTheme)
 
     val listener = Consumer<Configuration> {

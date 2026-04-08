@@ -6,6 +6,7 @@ import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -18,9 +19,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
@@ -30,19 +29,16 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.example.baseapp.core.navigation.EntryProviderInstaller
+import com.example.weatherApp.feature.settings.publicApi.model.ThemeType
 import com.example.weatherapp.MainUiState.Loading.shouldKeepSplashScreen
-import com.example.weatherapp.MainUiState.Loading.shouldUseDarkTheme
-import com.example.weatherapp.MainUiState.Loading.shouldUseDynamicColor
 import com.example.weatherapp.core.designsystem.component.AppBackground
 import com.example.weatherapp.core.designsystem.theme.AppTheme
 import com.example.weatherapp.navigation.WeatherAppNavDisplay
 import com.example.weatherapp.utils.LocalSnackbarHostState
-import com.example.weatherapp.utils.isSystemInDarkTheme
+import com.example.weatherapp.utils.isSystemInDarkThemeFlow
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 import kotlin.getValue
@@ -59,13 +55,14 @@ class MainActivity : ComponentActivity() {
         val splashScreen = installSplashScreen()
         super.onCreate(savedInstanceState)
 
-
         lifecycleScope.launch {
             lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
-                isSystemInDarkTheme()
-                    .map { isSystemDark ->
-                        viewModel.uiState.value.shouldUseDarkTheme(isSystemDark)
-                    }
+                combine(
+                    isSystemInDarkThemeFlow(),
+                    viewModel.uiState,
+                ) { isSystemDark, state ->
+                    resolveThemeSettings(state, isSystemDark).isDarkTheme
+                }
                     .distinctUntilChanged()
                     .collect { darkTheme ->
                         enableEdgeToEdge(
@@ -84,10 +81,13 @@ class MainActivity : ComponentActivity() {
         splashScreen.setKeepOnScreenCondition { viewModel.uiState.value.shouldKeepSplashScreen() }
 
         setContent {
-            val isSystemDark = remember { resources.configuration.isSystemInDarkTheme }
-            val themeSettings by viewModel.themeSettings(isSystemDark)
-                .collectAsStateWithLifecycle()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
             val isOffline by viewModel.isOffline.collectAsStateWithLifecycle()
+
+            val isSystemDark = isSystemInDarkTheme()
+            val themeSettings = remember(uiState, isSystemDark) {
+                resolveThemeSettings(uiState, isSystemDark)
+            }
             val snackbarHostState = remember { SnackbarHostState() }
             AppTheme(
                 isDarkTheme = themeSettings.isDarkTheme,
@@ -118,16 +118,14 @@ class MainActivity : ComponentActivity() {
     @Composable
     fun OfflineSnackbarEffect(isOffline: Boolean) {
         val snackbarHostState = LocalSnackbarHostState.current
-        val offlineMessage = stringResource(R.string.no_internet_connection)
+        val message = stringResource(R.string.no_internet_connection)
 
         LaunchedEffect(isOffline) {
             if (isOffline) {
                 snackbarHostState.showSnackbar(
-                    message = offlineMessage,
+                    message = message,
                     duration = SnackbarDuration.Indefinite,
                 )
-            }else{
-                snackbarHostState.currentSnackbarData?.dismiss()
             }
         }
     }
@@ -137,3 +135,21 @@ data class ThemeSettings(
     val isDarkTheme: Boolean,
     val isDynamicThemeEnabled: Boolean,
 )
+
+fun resolveThemeSettings(
+    uiState: MainUiState,
+    isSystemDark: Boolean,
+): ThemeSettings = when (uiState) {
+    MainUiState.Loading -> ThemeSettings(
+        isDarkTheme = isSystemDark,
+        isDynamicThemeEnabled = false,
+    )
+    is MainUiState.Success -> ThemeSettings(
+        isDarkTheme = when (uiState.selectedTheme) {
+            ThemeType.Dark -> true
+            ThemeType.Light -> false
+            ThemeType.System -> isSystemDark
+        },
+        isDynamicThemeEnabled = uiState.isDynamicThemeEnabled,
+    )
+}

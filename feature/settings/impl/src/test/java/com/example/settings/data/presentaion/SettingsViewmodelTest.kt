@@ -59,7 +59,7 @@ class SettingsViewmodelTest {
         dynamicThemeFlow.emit(isDynamicThemeEnabled)
 
         // verify
-        settingsViewModel.settingsUiModel.test {
+        settingsViewModel.uiModel.test {
             val expectedUiModel = getUiModel(
                 isDynamicThemeEnabled = isDynamicThemeEnabled,
                 selectedTheme = ThemeType.System,
@@ -77,7 +77,7 @@ class SettingsViewmodelTest {
         themeFlow.emit(themeType)
 
         // verify
-        settingsViewModel.settingsUiModel.test {
+        settingsViewModel.uiModel.test {
             val expectedUiModel = getUiModel(
                 isDynamicThemeEnabled = false,
                 selectedTheme = themeType,
@@ -95,7 +95,7 @@ class SettingsViewmodelTest {
         unitFlow.emit(unitType)
 
         // verify
-        settingsViewModel.settingsUiModel.test {
+        settingsViewModel.uiModel.test {
             val expectedUiModel = getUiModel(
                 isDynamicThemeEnabled = false,
                 selectedTheme = ThemeType.System,

@@ -21,7 +21,7 @@ class SettingsViewModel @Inject constructor(
     private val settingsWriter: SettingsWriter,
 ) : ViewModel() {
 
-    val settingsUiModel = combine(
+    val uiModel = combine(
         settingsReader.observeDynamicThemeEnabled(),
         settingsReader.observeThemeType(),
         settingsReader.observeMeasurementUnit(),

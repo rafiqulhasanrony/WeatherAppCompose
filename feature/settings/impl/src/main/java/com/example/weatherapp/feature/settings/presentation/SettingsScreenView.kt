@@ -42,7 +42,7 @@ internal fun SettingsScreen(
     onBackPress: () -> Unit,
     viewModel: SettingsViewModel = hiltViewModel(),
 ) {
-    val settingsViewModel by viewModel.settingsUiModel.collectAsStateWithLifecycle()
+    val uiModel by viewModel.uiModel.collectAsStateWithLifecycle()
 
     Scaffold(
         modifier = Modifier.fillMaxSize(),
@@ -59,9 +59,9 @@ internal fun SettingsScreen(
 
         SettingsContentScreenView(
             modifier = Modifier.padding(innerPadding),
-            isDynamicThemeEnabled = settingsViewModel.isDynamicThemeEnabled,
-            themeConfigUiModel = settingsViewModel.themeConfigUiModel,
-            unitOfMeasurementConfigUiModel = settingsViewModel.unitOfMeasurementConfigUiModel,
+            isDynamicThemeEnabled = uiModel.isDynamicThemeEnabled,
+            themeConfigUiModel = uiModel.themeConfigUiModel,
+            unitOfMeasurementConfigUiModel = uiModel.unitOfMeasurementConfigUiModel,
             onDynamicThemeChange = viewModel::setDynamicThemeEnabled,
             onThemeSelectionChange = viewModel::setSelectedThemeType,
             onUnitMeasurementChange = viewModel::setSelectedMeasurementUnit,

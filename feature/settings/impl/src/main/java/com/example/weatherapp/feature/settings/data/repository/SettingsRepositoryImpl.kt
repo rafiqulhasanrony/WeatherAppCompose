@@ -14,12 +14,11 @@ class SettingsRepositoryImpl @Inject constructor(
     private val dataSource: SettingsPreferenceDataSource,
 ) : SettingsReader, SettingsWriter {
 
-    override fun observeDynamicThemeEnabled(): Flow<Boolean> =
-        dataSource.isDynamicThemeEnabled()
+    override fun observeDynamicThemeEnabled(): Flow<Boolean> = dataSource.observeDynamicThemeEnabled()
 
-    override fun observeThemeType(): Flow<ThemeType> = dataSource.getSelectedTheme()
+    override fun observeThemeType(): Flow<ThemeType> = dataSource.observeSelectedTheme()
 
-    override fun observeMeasurementUnit(): Flow<UnitOfMeasurement> = dataSource.getSelectedMeasurementUnit()
+    override fun observeMeasurementUnit(): Flow<UnitOfMeasurement> = dataSource.observeSelectedMeasurementUnit()
 
     override suspend fun setDynamicThemeEnabled(enabled: Boolean) =
         dataSource.saveDynamicTheme(enabled)

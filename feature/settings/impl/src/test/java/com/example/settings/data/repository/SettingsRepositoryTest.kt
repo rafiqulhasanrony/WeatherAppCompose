@@ -35,7 +35,7 @@ class SettingsRepositoryTest {
     @ValueSource(booleans = [true, false])
     fun `GIVEN dynamic theme state THEN return correct value`(isEnabled: Boolean) = runTest {
         // arrange
-        every { mockSettingsDataSource.isDynamicThemeEnabled() } returns flowOf(isEnabled)
+        every { mockSettingsDataSource.observeDynamicThemeEnabled() } returns flowOf(isEnabled)
 
         // act and verify
         sutSettingsRepository.observeDynamicThemeEnabled().test {
@@ -48,7 +48,7 @@ class SettingsRepositoryTest {
     @EnumSource(ThemeType::class)
     fun `GIVEN selected theme type THEN return correct theme type`(themeType: ThemeType) = runTest {
         // Arrange
-        every { mockSettingsDataSource.getSelectedTheme() } returns flowOf(themeType)
+        every { mockSettingsDataSource.observeSelectedTheme() } returns flowOf(themeType)
 
         // act and verify
         sutSettingsRepository.observeThemeType().test {
@@ -61,7 +61,7 @@ class SettingsRepositoryTest {
     @EnumSource(UnitOfMeasurement::class)
     fun `GIVEN selected measurement type THEN return correct measurement type`(unitOfMeasurement: UnitOfMeasurement) = runTest {
         // arrange
-        every { mockSettingsDataSource.getSelectedMeasurementUnit() } returns flowOf(unitOfMeasurement)
+        every { mockSettingsDataSource.observeSelectedMeasurementUnit() } returns flowOf(unitOfMeasurement)
 
         // act and verify
         sutSettingsRepository.observeMeasurementUnit().test {

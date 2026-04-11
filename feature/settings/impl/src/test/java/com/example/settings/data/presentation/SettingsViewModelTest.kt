@@ -1,4 +1,4 @@
-package com.example.settings.data.presentaion
+package com.example.settings.data.presentation
 
 import app.cash.turbine.test
 import com.example.baseapp.core.testing.MainDispatcherExtension
@@ -9,6 +9,7 @@ import com.example.weatherApp.feature.settings.publicApi.model.UnitOfMeasurement
 import com.example.weatherapp.feature.settings.domain.repository.SettingsReader
 import com.example.weatherapp.feature.settings.domain.repository.SettingsWriter
 import com.example.weatherapp.feature.settings.presentation.SettingsViewModel
+import com.example.weatherapp.feature.settings.presentation.mapper.SettingsUiModelMapper
 import io.mockk.Runs
 import io.mockk.coEvery
 import io.mockk.coVerify
@@ -25,10 +26,13 @@ import org.junit.jupiter.params.provider.EnumSource
 import org.junit.jupiter.params.provider.ValueSource
 
 @ExtendWith(MainDispatcherExtension::class)
-class SettingsViewmodelTest {
+class SettingsViewModelTest {
 
     private val mockSettingsReader = mockk<SettingsReader>()
     private val mockSettingsWriter = mockk<SettingsWriter>()
+
+    private val settingsUiModelMapper = SettingsUiModelMapper()
+
     private lateinit var settingsViewModel: SettingsViewModel
 
     private lateinit var dynamicThemeFlow: MutableStateFlow<Boolean>
@@ -49,7 +53,11 @@ class SettingsViewmodelTest {
         coEvery { mockSettingsWriter.setThemeType(any()) } just Runs
         coEvery { mockSettingsWriter.setMeasurementUnit(any()) } just Runs
 
-        settingsViewModel = SettingsViewModel(mockSettingsReader, mockSettingsWriter)
+        settingsViewModel = SettingsViewModel(
+            settingsReader = mockSettingsReader,
+            settingsUiModelMapper = settingsUiModelMapper,
+            settingsWriter = mockSettingsWriter,
+        )
     }
 
     @ParameterizedTest
@@ -90,7 +98,7 @@ class SettingsViewmodelTest {
 
     @ParameterizedTest
     @EnumSource(UnitOfMeasurement::class)
-    fun `GIVEN measurement unbit state and selected dynamic theme is false,selected theme is system THEN return correct settings ui model`(unitType: UnitOfMeasurement) = runTest {
+    fun `GIVEN measurement unit state and selected dynamic theme is false,selected theme is system THEN return correct settings ui model`(unitType: UnitOfMeasurement) = runTest {
         // Act
         unitFlow.emit(unitType)
 

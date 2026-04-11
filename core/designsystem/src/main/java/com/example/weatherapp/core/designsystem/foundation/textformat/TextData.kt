@@ -4,7 +4,6 @@ import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.AnnotatedString
 
 @Stable
 abstract class TextData {
@@ -39,13 +38,6 @@ abstract class TextData {
         }
     }
 
-    data class AnnotatedText(
-        val annotatedString: AnnotatedString,
-    ) : TextData() {
-        @Composable
-        override fun resolve(): String = annotatedString.text
-    }
-
     companion object {
         fun of(value: String): TextData = RawText(value = value)
         fun of(
@@ -53,7 +45,6 @@ abstract class TextData {
             args: List<Any> = emptyList(),
         ): TextData = id?.let { ResourceText(resId = id) } ?: RawText("")
         fun of(template: String, args: List<Any>): TextData = FormattedText(template, args)
-        fun of(annotatedString: AnnotatedString): TextData = AnnotatedText(annotatedString)
         fun empty(): TextData = of("")
     }
 }

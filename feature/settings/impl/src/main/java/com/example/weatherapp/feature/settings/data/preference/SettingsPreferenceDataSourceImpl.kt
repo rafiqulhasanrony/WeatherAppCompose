@@ -1,9 +1,9 @@
 package com.example.weatherapp.feature.settings.data.preference
 
 import com.example.baseapp.core.datastore.PreferenceDataStoreAPI
-import com.example.weatherApp.feature.settings.publicApi.datastore.SettingsDataStoreKeys
 import com.example.weatherApp.feature.settings.publicApi.model.ThemeType
 import com.example.weatherApp.feature.settings.publicApi.model.UnitOfMeasurement
+import com.example.weatherapp.feature.settings.datastore.SettingsDataStoreKeys
 import com.example.weatherapp.feature.settings.domain.preference.SettingsPreferenceDataSource
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -15,19 +15,19 @@ class SettingsPreferenceDataSourceImpl @Inject constructor(
     private val preferenceDataStoreAPI: PreferenceDataStoreAPI,
 ) : SettingsPreferenceDataSource {
 
-    override fun isDynamicThemeEnabled(): Flow<Boolean> =
+    override fun observeDynamicThemeEnabled(): Flow<Boolean> =
         preferenceDataStoreAPI.getPreference(
             key = SettingsDataStoreKeys.DYNAMIC_THEME_PREF_KEY,
             defaultValue = false,
         )
 
-    override fun getSelectedTheme(): Flow<ThemeType> =
+    override fun observeSelectedTheme(): Flow<ThemeType> =
         preferenceDataStoreAPI.getPreference(
             key = SettingsDataStoreKeys.THEME_PREF_KEY,
             defaultValue = ThemeType.System.name,
         ).map { ThemeType.fromName(it) }
 
-    override fun getSelectedMeasurementUnit(): Flow<UnitOfMeasurement> =
+    override fun observeSelectedMeasurementUnit(): Flow<UnitOfMeasurement> =
         preferenceDataStoreAPI.getPreference(
             key = SettingsDataStoreKeys.MEASUREMENT_UNIT_PREF_KEY,
             defaultValue = UnitOfMeasurement.Metric.name,

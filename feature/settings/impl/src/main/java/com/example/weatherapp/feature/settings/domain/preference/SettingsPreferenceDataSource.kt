@@ -5,9 +5,9 @@ import com.example.weatherApp.feature.settings.publicApi.model.UnitOfMeasurement
 import kotlinx.coroutines.flow.Flow
 
 interface SettingsPreferenceDataSource {
-    fun isDynamicThemeEnabled(): Flow<Boolean>
-    fun getSelectedTheme(): Flow<ThemeType>
-    fun getSelectedMeasurementUnit(): Flow<UnitOfMeasurement>
+    fun observeDynamicThemeEnabled(): Flow<Boolean>
+    fun observeSelectedTheme(): Flow<ThemeType>
+    fun observeSelectedMeasurementUnit(): Flow<UnitOfMeasurement>
 
     suspend fun saveDynamicTheme(isEnabled: Boolean)
     suspend fun saveTheme(themeType: ThemeType)

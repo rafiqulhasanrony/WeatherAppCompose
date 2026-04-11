@@ -6,7 +6,7 @@ import com.example.weatherApp.feature.settings.publicApi.model.ThemeType
 import com.example.weatherApp.feature.settings.publicApi.model.UnitOfMeasurement
 import com.example.weatherapp.feature.settings.domain.repository.SettingsReader
 import com.example.weatherapp.feature.settings.domain.repository.SettingsWriter
-import com.example.weatherapp.feature.settings.presentation.mapper.SettingsUiMapper
+import com.example.weatherapp.feature.settings.presentation.mapper.SettingsUiModelMapper
 import com.example.weatherapp.feature.settings.presentation.uimodel.SettingsUiModel
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.SharingStarted
@@ -18,6 +18,7 @@ import javax.inject.Inject
 @HiltViewModel
 class SettingsViewModel @Inject constructor(
     settingsReader: SettingsReader,
+    settingsUiModelMapper: SettingsUiModelMapper,
     private val settingsWriter: SettingsWriter,
 ) : ViewModel() {
 
@@ -28,8 +29,8 @@ class SettingsViewModel @Inject constructor(
     ) { isDynamicThemeEnabled, selectedTheme, selectedMeasurementUnit ->
         SettingsUiModel(
             isDynamicThemeEnabled = isDynamicThemeEnabled,
-            themeConfigUiModel = SettingsUiMapper.toThemeConfigUiModel(selectedTheme),
-            unitOfMeasurementConfigUiModel = SettingsUiMapper.toUnitConfigUiModel(selectedMeasurementUnit),
+            themeConfigUiModel = settingsUiModelMapper.toThemeConfigUiModel(selectedTheme),
+            unitOfMeasurementConfigUiModel = settingsUiModelMapper.toUnitConfigUiModel(selectedMeasurementUnit),
         )
     }.stateIn(
         scope = viewModelScope,

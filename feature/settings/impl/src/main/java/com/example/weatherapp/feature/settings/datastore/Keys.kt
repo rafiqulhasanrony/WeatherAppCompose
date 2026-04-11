@@ -1,4 +1,4 @@
-package com.example.weatherApp.feature.settings.publicApi.datastore
+package com.example.weatherapp.feature.settings.datastore
 
 /**
  * Created By Rafiqul Hasan

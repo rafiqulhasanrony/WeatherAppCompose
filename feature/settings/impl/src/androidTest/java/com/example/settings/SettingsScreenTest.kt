@@ -49,7 +49,7 @@ class SettingsScreenTest {
      *       - [Assert] unit of measurement section should be visible with correct title and selection
      */
     @Test
-    fun GIVEM_default_ui_state_THEN_verify_default_state() {
+    fun GIVEN_default_ui_state_THEN_verify_default_state() {
         launchSettingsScreen()
 
         // verify toolbar
@@ -87,7 +87,7 @@ class SettingsScreenTest {
      *       - [Assert] dynamic theme switch should be on
      */
     @Test
-    fun GIVEN_dynmic_theme_is_disabled_WHEN_pressed_THEN_show_dynamic_theme_is_enabled() {
+    fun GIVEN_dynamic_theme_is_disabled_WHEN_pressed_THEN_show_dynamic_theme_is_enabled() {
         launchSettingsScreen()
 
         composeRule

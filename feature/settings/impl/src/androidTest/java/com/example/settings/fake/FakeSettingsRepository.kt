@@ -28,15 +28,4 @@ class FakeSettingsRepository : SettingsReader, SettingsWriter {
     override suspend fun setMeasurementUnit(unit: UnitOfMeasurement) {
         this.unit.value = unit
     }
-
-    // Test helpers
-    fun setDynamicTheme(enabled: Boolean) {
-        dynamicTheme.value = enabled
-    }
-    fun setTheme(themeType: ThemeType) {
-        theme.value = themeType
-    }
-    fun setUnit(unit: UnitOfMeasurement) {
-        this.unit.value = unit
-    }
 }

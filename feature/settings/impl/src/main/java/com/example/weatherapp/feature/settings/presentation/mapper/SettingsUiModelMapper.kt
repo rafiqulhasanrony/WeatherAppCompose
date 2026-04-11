@@ -8,8 +8,9 @@ import com.example.weatherapp.core.designsystem.component.SegmentedItem
 import com.example.weatherapp.core.designsystem.foundation.textformat.TextData
 import com.example.weatherapp.feature.settings.presentation.uimodel.ThemeConfigUiModel
 import com.example.weatherapp.feature.settings.presentation.uimodel.UnitOfMeasurementConfigUiModel
+import javax.inject.Inject
 
-object SettingsUiMapper {
+class SettingsUiModelMapper @Inject constructor() {
 
     fun toThemeConfigUiModel(selected: ThemeType): ThemeConfigUiModel =
         ThemeConfigUiModel(
